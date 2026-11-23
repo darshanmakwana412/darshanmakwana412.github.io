@@ -9,6 +9,8 @@
   {%- endif -%}
   {%- for item in site.data.sidebar -%}
   {%- if item.url == "/about/" -%}{%- continue -%}{%- endif -%}
+  {%- comment -%} Hidden from the nav for now; the pages still build and are reachable by URL. {%- endcomment -%}
+  {%- if item.url == "/bookshelf/" or item.url == "/running/" -%}{%- continue -%}{%- endif -%}
   {%- assign is_active = false -%}
   {%- if page.url == item.url -%}
     {%- assign is_active = true -%}
